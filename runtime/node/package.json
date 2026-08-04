@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "name": "agents-skills-runtime",
+  "version": "1.0.0",
+  "dependencies": {
+    "puppeteer": "latest",
+    "playwright": "latest",
+    "playwright-core": "latest",
+    "bpmn-js": "latest",
+    "chrome-remote-interface": "latest",
+    "obsidian-headless": "latest"
+  }
+}

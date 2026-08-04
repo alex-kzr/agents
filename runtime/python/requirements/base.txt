@@ -1,0 +1,15 @@
+requests
+websocket-client
+Pillow
+cryptography
+youtube-transcript-api
+lxml
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+pymupdf
+pymupdf4llm
+marker-pdf
+defusedxml
+PyYAML
+openai
