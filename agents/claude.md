@@ -16,7 +16,7 @@ How Claude Code should use this repository when it is mounted into a project as 
 
 ## Project-specific skills
 
-- Check `.agents/skills/projects/<project-code>/DESCRIPTION.md` when the task is tied to a known project in this repo's `../skills/project-skills/` tree.
+- Check `.agents/skills/project-skills/<project-code>/DESCRIPTION.md` when the task is tied to a known project in this repo's `../skills/project-skills/` tree.
 - Project-specific skills take precedence over global skills when both apply to the same task.
 
 ## Task-board execution

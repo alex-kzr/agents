@@ -16,7 +16,7 @@ How Codex should use this repository when it is mounted into a project as `.agen
 
 ## Project-specific skills
 
-- Check `.agents/skills/projects/<project-code>/DESCRIPTION.md` when the task belongs to a known project under `../skills/project-skills/`.
+- Check `.agents/skills/project-skills/<project-code>/DESCRIPTION.md` when the task belongs to a known project under `../skills/project-skills/`.
 - Project-specific skills override global skills for the same concern.
 
 ## Task-board execution

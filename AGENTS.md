@@ -31,7 +31,7 @@
 - The repository contains branches and folders organized by code changes.
 - Start skill discovery from [skills/](skills/DESCRIPTION.md) unless the prompt already lists specific skill paths.
 - If specific skill paths are listed in the prompt, read those first.
-- Use `.agents/skills/projects/<project>/DESCRIPTION.md` for project-specific skills when the task is tied to a known project.
+- Use `.agents/skills/project-skills/<project>/DESCRIPTION.md` for project-specific skills when the task is tied to a known project.
 - Use `docs/kanban.md`, `docs/plans/*.md`, and `docs/plans/tasks/*.md` for task-board execution.
 - Use `.agents/runtime/` for shared script runtimes when skill scripts require dependencies.
 - Prefer relative paths from the project root in prompts and reports.

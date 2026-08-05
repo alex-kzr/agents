@@ -15,7 +15,7 @@ How Pi should use this repository when it is mounted into a project as `.agents/
 
 ## Project-specific skills
 
-- Check `.agents/skills/projects/<project-code>/DESCRIPTION.md` when the task is tied to a known project under `../skills/project-skills/`.
+- Check `.agents/skills/project-skills/<project-code>/DESCRIPTION.md` when the task is tied to a known project under `../skills/project-skills/`.
 - Project-specific skills take precedence over global skills covering the same concern.
 
 ## Task-board execution
