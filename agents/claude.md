@@ -35,5 +35,9 @@ How Claude Code should use this repository when it is mounted into a project as 
 ## Known limitations
 
 - Claude Code has no built-in cross-session memory of this repository between separate CLI invocations — every new session must re-discover `.agents/` from the project's `AGENTS.md`/`CLAUDE.md`.
-- Print mode (`-p`) skips interactive dialogs but requires `--max-turns` and, for long tasks, a budget cap — unbounded print-mode calls can run away.
+- Print mode (`-p`) skips interactive dialogs, but bound it explicitly: there is **no `--max-turns` flag** — use `--max-budget-usd` (print mode only) and `--effort`, or an unbounded print-mode call can run away.
 - No native gateway/messaging integration (unlike Hermes) — orchestration across multiple agents requires an external harness (tmux, a parent Claude session, or another orchestrator).
+- No agent-team or dynamic-workflow surface appears in the CLI's own help; `--safe-mode` mentions "workflows" among the customizations it disables, which is the only trace. Do not build on either until a flag or subcommand is observed.
+
+*Capability statements above were re-verified against Claude Code 2.1.223. Treat the version as a
+recheck marker, not a pin — re-run `claude --help` before trusting a flag on a newer build.*

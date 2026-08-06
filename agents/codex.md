@@ -27,13 +27,18 @@ How Codex should use this repository when it is mounted into a project as `.agen
 
 ## Delegating to subagents
 
-- Codex CLI itself has no built-in subagent/delegation API — parallelism is achieved by running multiple independent `codex exec` processes, typically one per `git worktree`, and monitoring them (see [codex SKILL](../skills/autonomous-ai-agents/codex/SKILL.md)).
-- When another agent (e.g. Hermes or Claude Code) delegates work TO Codex, it should pack the goal, scope, required skill reads, and expected final report into a single self-contained non-interactive prompt — Codex gets no follow-up turns to ask clarifying questions in `exec` mode.
-- For batch/parallel issue fixing, use separate worktrees per task to avoid file conflicts; each `codex exec --full-auto` process should commit its own result.
+- Codex CLI exposes no user-facing subagent/delegation surface — parallelism is achieved by running multiple independent `codex exec` processes, typically one per `git worktree`, and monitoring them (see [codex SKILL](../skills/autonomous-ai-agents/codex/SKILL.md)). A `multi_agent` feature flag exists and is enabled by default, but the CLI offers no flag, subcommand, or config key to drive it; treat it as present but unexercised rather than as a capability to build on.
+- When another agent (e.g. Hermes or Claude Code) delegates work TO Codex, it should pack the goal, scope, required skill reads, and expected final report into a single self-contained non-interactive prompt — Codex gets no follow-up turns to ask clarifying questions in `exec` mode. Pass long prompts on stdin (`codex exec … -` ) rather than as an argument.
+- For batch/parallel issue fixing, use separate worktrees per task to avoid file conflicts. Set the permission posture explicitly with `-s/--sandbox {read-only,workspace-write}` plus `-c approval_policy="never"`; `--full-auto` and `--yolo` are undocumented aliases that do not appear in `codex exec --help`, and `-a/--ask-for-approval` is **not** accepted by `codex exec` at all. Add `--strict-config` so an unrecognized config key aborts the run instead of being ignored.
 
 ## Known limitations
 
 - No native subagent spawning or task board awareness inside a single Codex process — task-board discipline (moving cards, locks) must be driven externally or via an explicit prompt instructing Codex to do so.
-- Requires a git repository; refuses to run in a plain directory, so scratch work needs `git init` first.
-- Interactive/background invocations require a PTY (`pty=true`) — Codex hangs without one when driven from another agent's terminal tool.
-- No persistent memory of this repository across separate `codex exec` invocations; each run re-reads `AGENTS.md` and any explicit skill paths passed in the prompt.
+- Requires a git repository; refuses to run in a plain directory, so scratch work needs `git init` first (or `--skip-git-repo-check`).
+- No project-scoped configuration: `config.toml` and `-p/--profile` resolve under `$CODEX_HOME` only, and there is no `codex agent` subcommand. A per-project role must be expressed as flags supplied at invocation time, not as a checked-in Codex config file.
+- The **interactive TUI** needs a real terminal, so drive it through a PTY when another agent launches it. `codex exec` is non-interactive by design and needs no PTY — pipe its prompt in on stdin and read `--json` events back.
+- `codex exec resume` accepts neither `-s/--sandbox`, `-C/--cd`, nor `--add-dir`; on that path set the sandbox with `-c sandbox_mode=…` and the working root with the subprocess's own working directory (`cwd` is not a config key).
+- No persistent memory of this repository across separate `codex exec` invocations; each run re-reads `AGENTS.md` and any explicit skill paths passed in the prompt. Continue a specific thread with `codex exec resume <SESSION_ID>`, whose id arrives in the `--json` stream as `{"type":"thread.started","thread_id":…}`.
+
+*Capability statements above were re-verified against codex-cli 0.146.0. Treat the version as a
+recheck marker, not a pin — re-run `codex exec --help` before trusting a flag on a newer build.*
