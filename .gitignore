@@ -12,6 +12,5 @@ graphify-graph/
 # agents shared runtime
 /runtime/python/**/.venv/
 /runtime/node/node_modules/
-/runtime/node/package-lock.json
 /runtime/cache/**
 !/runtime/cache/**/.gitkeep

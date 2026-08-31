@@ -1,0 +1,12 @@
+[project]
+name = "agents-runtime"
+version = "1.0.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "Pillow", "PyYAML", "cryptography", "defusedxml", "google-api-python-client",
+    "google-auth-httplib2", "google-auth-oauthlib", "lxml", "marker-pdf", "openai",
+    "pymupdf", "pymupdf4llm", "requests", "websocket-client", "youtube-transcript-api",
+]
+
+[tool.uv]
+managed = true
