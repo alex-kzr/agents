@@ -13,6 +13,12 @@ How Hermes should use this repository when it is mounted into a project as `.age
 - Read the target `SKILL.md` in full via the `file` toolset before acting on it. `DESCRIPTION.md` files are navigation indexes, not instructions.
 - Hermes's own in-session `/skill <name>` mechanism is for Hermes-native skills in `$HERMES_HOME/skills/`; it does not apply to this repo's skills, which are read as plain files under `.agents/`.
 
+## Universal feature pipeline
+
+- For a feature-pipeline operation, first read the portable [universal operator procedure](../skills/software-development/feature-pipeline/SKILL.md) directly by filesystem path. It defines the runner protocol, explicit anchors, adapters, state ownership, verification, and resume contract; do not pass this repository skill name to `/skill`.
+- Then read the target project's `AGENTS.md`, project skill, and local operator supplement. For the `feature-pipeline` project, the project skill at `skills/project-skills/feature-pipeline/feature-pipeline/SKILL.md` supplies the checkout-specific anchors and profile, and `docs/agents/hermes-operator.md` supplies its concrete preflight and invocation examples. The project contract only specializes the universal procedure; it never replaces it.
+- Preserve supported manual execution: `writing-plans` plus `board-task-executor` over the project's Markdown task files remains valid. That Markdown board is separate from Hermes native `hermes kanban` / `kanban_*` state.
+
 ## Project-specific skills
 
 - Check `.agents/skills/project-skills/<project-code>/DESCRIPTION.md` when the task is tied to a known project in `../skills/project-skills/`.
